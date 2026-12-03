@@ -1,0 +1,29 @@
+mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: "CF节点"
+    type: vless
+    server: 104.21.81.235        # 直连 CF 边缘，不受 DNS 污染影响
+    port: 443
+    uuid: c420d11d-f47c-45a4-8b04-823cff2f9598
+    network: ws
+    tls: true
+    udp: false
+    servername: cci.dpdns.org    # SNI 保持域名
+    client-fingerprint: chrome
+    ws-opts:
+      path: /vls
+      headers:
+        Host: cci.dpdns.org
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - CF节点
+
+rules:
+  - MATCH,Proxy
